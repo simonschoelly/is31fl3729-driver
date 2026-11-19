@@ -1,0 +1,47 @@
+[package]
+name = "is31fl3729-driver"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+description = "Sync and async no_std embedded-hal driver for the Lumissil IS31FL3729 I2C LED matrix IC"
+repository = "https://github.com/simonschoelly/is31fl3729-driver"
+readme = "README.md"
+keywords = ["embedded-hal-driver", "led-matrix", "embedded-graphics", "smart-leds", "led"]
+categories = ["embedded", "no-std", "no-std::no-alloc", "hardware-support"]
+include = ["src/**", "examples/**", "LICENSE-*", "README.md"]
+
+[dependencies]
+defmt = { version = "1.2.0", optional = true }
+embedded-graphics-core = { version = "0.4.1", optional = true }
+embedded-hal = "1.0.0"
+embedded-hal-async = { version = "1.0.0", optional = true }
+maybe-async-cfg = "0.2.5"
+smart-leds-trait = { version = "0.3.2", optional = true }
+
+[dev-dependencies]
+embedded-graphics = "0.8.2"
+embedded-hal-mock = { version = "0.11", default-features = false, features = ["eh1", "embedded-hal-async"] }
+smart-leds-fx = "0.3.4"
+
+[[example]]
+name = "embedded_graphics_text"
+required-features = ["async", "embedded-graphics"]
+
+[[example]]
+name = "smart_leds_bicolor"
+required-features = ["smart-leds"]
+
+[features]
+# Async driver variants (`IS31FL3729Async`, `DisplayAsync`, `StripAsync`) on embedded-hal-async
+async = ["dep:embedded-hal-async"]
+# `defmt::Format` for the public error and data types
+defmt = ["dep:defmt"]
+# `Display`: use the matrix as an embedded-graphics draw target
+embedded-graphics = ["dep:embedded-graphics-core"]
+# `Strip`: use groups of LEDs as smart-leds RGB pixels
+smart-leds = ["dep:smart-leds-trait"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
