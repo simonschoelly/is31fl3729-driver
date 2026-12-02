@@ -1,5 +1,8 @@
 # is31fl3729-driver
 
+[![Crates.io](https://img.shields.io/crates/v/is31fl3729-driver.svg)](https://crates.io/crates/is31fl3729-driver)
+[![Documentation](https://docs.rs/is31fl3729-driver/badge.svg)](https://docs.rs/is31fl3729-driver)
+
 Sync and async Rust no_std embedded-hal driver for the [Lumissil IS31FL3729](https://www.lumissil.com/productsdetail/IS31FL3729.html) I2C LED matrix IC.
 
 ## Features
